@@ -1,0 +1,23 @@
+appId: de.zcircuit.studio
+productName: Z-Circuit Studio
+
+directories:
+  output: release
+
+files:
+  - main.cjs
+  - package.json
+  - icon.png
+
+extraResources:
+  - from: ../ts/dist
+    to: simulator
+    filter:
+      - "**/*"
+
+win:
+  icon: icon.ico
+  target:
+    - portable
+
+artifactName: Z-Circuit-Studio-${version}-portable.${ext}
