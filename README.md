@@ -4,9 +4,9 @@
 
 **Interaktiver Elektronik-Simulator für Windows und den Browser**
 
-[Windows-Release herunterladen](https://github.com/CLabsWork/Z-Circuit-Studio/releases/tag/v1.0.0)
+[Windows-Release herunterladen](https://github.com/CLabsWork/Z-Circuit-Studio/releases/tag/v1.0.2)
 
-![Version](https://img.shields.io/badge/Version-1.0.0-38bdf8)
+![Version](https://img.shields.io/badge/Version-1.0.2-38bdf8)
 ![Platform](https://img.shields.io/badge/Platform-Windows-2563eb)
 ![License](https://img.shields.io/badge/License-GPL--2.0-green)
 
@@ -44,8 +44,8 @@ anhand von Spannungen und Stromverläufen untersuchen.
 
 ## Windows starten
 
-1. Öffne das [Release 1.0.0](https://github.com/CLabsWork/Z-Circuit-Studio/releases/tag/v1.0.0).
-2. Lade `Z-Circuit-Studio-1.0.0-portable.exe` herunter.
+1. Öffne das [Release 1.0.2](https://github.com/CLabsWork/Z-Circuit-Studio/releases/tag/v1.0.2).
+2. Lade `Z-Circuit-Studio-1.0.2-portable.exe` herunter.
 3. Starte die EXE per Doppelklick.
 
 Die EXE ist derzeit nicht digital signiert.
