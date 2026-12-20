@@ -24,6 +24,14 @@ import { StringTokenizer } from "./StringTokenizer";
 import { EditInfo } from "./EditInfo";
 import { Checkbox } from "./Checkbox";
 
+export interface TimerTeachingSample {
+    time: number;
+    capacitor: number;
+    output: number;
+    upper: number;
+    lower: number;
+}
+
 export class TimerElm extends ChipElm {
     static readonly FLAG_RESET   = 2;
     static readonly FLAG_GROUND  = 4;
@@ -54,7 +62,118 @@ export class TimerElm extends ChipElm {
         }
     }
 
+    private teachingRecorders = 0;
+    private teachingSamples: TimerTeachingSample[] = [];
+    private teachingHead = 0;
+    private teachingLastTime = -Infinity;
+
+    startTeachingRecording(): void {
+        this.teachingRecorders++;
+
+        if (this.teachingRecorders === 1) {
+            this.teachingSamples = [];
+            this.teachingHead = 0;
+            this.teachingLastTime = -Infinity;
+        }
+    }
+
+    stopTeachingRecording(): void {
+        this.teachingRecorders = Math.max(
+            0, this.teachingRecorders - 1
+        );
+    }
+
+    getTeachingSamples(): TimerTeachingSample[] {
+        const samples = this.teachingSamples;
+
+        if (samples.length < 1600)
+            return samples.slice();
+
+        return samples.slice(this.teachingHead)
+            .concat(samples.slice(0, this.teachingHead));
+    }
+
+    stepFinished(): void {
+        super.stepFinished();
+
+        if (this.teachingRecorders === 0)
+            return;
+
+        const time = CircuitElm.sim.t;
+
+        // Aufzeichnung nach einem Simulationsreset leeren.
+        if (time < this.teachingLastTime) {
+            this.teachingSamples = [];
+            this.teachingHead = 0;
+            this.teachingLastTime = -Infinity;
+        }
+
+        // Ein Messwert je 5 ms Simulationszeit.
+        if (time - this.teachingLastTime < 0.005)
+            return;
+
+        const state = this.getTeachingState();
+
+        const sample: TimerTeachingSample = {
+            time,
+            capacitor: state.trigger,
+            output: state.output,
+            upper: state.control,
+            lower: state.triggerReference
+        };
+
+        if (this.teachingSamples.length < 1600) {
+            this.teachingSamples.push(sample);
+        } else {
+            this.teachingSamples[this.teachingHead] = sample;
+        }
+
+        this.teachingHead =
+            (this.teachingHead + 1) % 1600;
+
+        this.teachingLastTime = time;
+    }
+
     getChipName(): string { return "555 Timer"; }
+
+    getTeachingState() {
+        const N = TimerElm;
+
+        const ground = this.hasGroundPin()
+            ? this.nodes?.[N.N_GND]?.v ?? NaN
+            : 0;
+
+        const relativeVoltage = (pin: number): number =>
+            (this.nodes?.[pin]?.v ?? NaN) - ground;
+
+        const control = relativeVoltage(N.N_CTL);
+        const trigger = relativeVoltage(N.N_TRIG);
+        const threshold = relativeVoltage(N.N_THRES);
+
+        return {
+            supply: relativeVoltage(N.N_VCC),
+            control,
+            trigger,
+            threshold,
+            output: relativeVoltage(N.N_OUT),
+            triggerReference: control / 2,
+            triggerActive: trigger < control / 2,
+            thresholdActive: threshold > control,
+            outputHigh: this.out,
+            dischargeActive: !this.out,
+
+            reset: this.hasReset()
+                ? relativeVoltage(N.N_RST)
+                : NaN,
+
+            discharge: relativeVoltage(N.N_DIS),
+
+            showPinNumbers: this.usePinNumbers(),
+
+            resetActive: this.hasReset() &&
+                relativeVoltage(N.N_RST) < 0.7,
+        };
+    }
 
     setupPins(): void {
         this.sizeX = 3;

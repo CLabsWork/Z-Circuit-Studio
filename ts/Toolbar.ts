@@ -97,7 +97,113 @@ export class Toolbar {
         // Create and add the mode label
         this.modeLabel = document.createElement('span');
         this.styleModeLabel(this.modeLabel);
+
+        this.modeLabel.style.color = '#9caac0';
+        this.modeLabel.style.fontFamily = '"Segoe UI", Arial, sans-serif';
+        this.modeLabel.style.fontSize = '13px';
+
         this.element.appendChild(this.modeLabel);
+    }
+
+    createLibraryIcon(elementClass: string): HTMLElement {
+        const icons: Record<string, string> = {
+            ResistorElm: this.euroResistorIcon,
+            CapacitorElm: this.capacitorIcon,
+            InductorElm: this.inductIcon,
+            DiodeElm: this.diodeIcon,
+            NTransistorElm: this.transistorIcon,
+            PTransistorElm: this.pnpTransistorIcon,
+            OpAmpElm: this.opAmpBotIcon,
+            WireElm: this.wireIcon,
+            GroundElm: this.groundIcon,
+            DCVoltageElm: this.voltage2Icon,
+            ACVoltageElm: this.acSrcIcon,
+            NMosfetElm: this.fetIcon,
+            PMosfetElm: this.fetIcon2,
+            AndGateElm: this.andIcon,
+            NandGateElm: this.nandIcon,
+            OrGateElm: this.orIcon,
+            NorGateElm: this.norIcon,
+            XorGateElm: this.xorIcon,
+            XnorGateElm: this.xnorIcon,
+            InverterElm: this.inverterIcon
+        };
+
+        const icon = document.createElement('span');
+        icon.className = 'z-library-icon';
+        icon.setAttribute('aria-hidden', 'true');
+
+        const flipFlops: Record<string, string> = {
+            DFlipFlopElm: 'D',
+            JKFlipFlopElm: 'JK',
+            TFlipFlopElm: 'T'
+        };
+
+        const flipFlop = flipFlops[elementClass];
+
+        if (flipFlop) {
+            icon.innerHTML = `
+                <svg width="28" height="28" viewBox="0 0 28 28"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.5">
+                    <rect x="7" y="3" width="14" height="22" rx="1"/>
+                    <path d="M1 8H7 M1 20H7 M21 8H27 M21 20H27"/>
+                    <text x="14" y="17" text-anchor="middle"
+                        font-size="9" fill="currentColor"
+                        stroke="none">${flipFlop}</text>
+                </svg>
+            `;
+            return icon;
+        }
+
+        const meters: Record<string, string> = {
+            ProbeElm: 'V',
+            AmmeterElm: 'A',
+            OhmMeterElm: 'Ω'
+        };
+
+        const meter = meters[elementClass];
+
+        if (meter) {
+            icon.innerHTML = `
+                <svg width="28" height="28" viewBox="0 0 28 28"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.5">
+                    <circle cx="14" cy="14" r="9"/>
+                    <text x="14" y="18" text-anchor="middle"
+                        font-size="12" fill="currentColor"
+                        stroke="none">${meter}</text>
+                </svg>
+            `;
+            return icon;
+        }
+
+        if (elementClass === 'TimerElm') {
+            icon.innerHTML = `
+                <svg width="28" height="28" viewBox="0 0 28 28"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.5">
+                    <rect x="7" y="3" width="14" height="22" rx="2"/>
+                    <path d="M7 6H2 M7 11H2 M7 17H2 M7 22H2"/>
+                    <path d="M21 6H26 M21 11H26 M21 17H26 M21 22H26"/>
+                    <path d="M11 3 Q14 8 17 3"/>
+                    <text x="14" y="17" text-anchor="middle"
+                        font-size="7" fill="currentColor"
+                        stroke="none">555</text>
+                </svg>
+            `;
+            return icon;
+        }
+
+        const symbol = icons[elementClass];
+
+        if (symbol?.startsWith('<svg')) {
+            icon.innerHTML = this.makeSvg(symbol, 22);
+        } else if (symbol) {
+            icon.classList.add('cirjsicon-' + symbol);
+        }
+
+        return icon;
     }
 
     setModeLabel(text: string): void { this.modeLabel.textContent = text; }
@@ -406,8 +512,8 @@ export class Toolbar {
         // Activate the new button
         const newActiveButton = this.highlightableButtons.get(key) ?? null;
         if (newActiveButton !== null) {
-            newActiveButton.style.color = '#007bff';  // Active color
-            newActiveButton.style.backgroundColor = '#e6f7ff';
+            newActiveButton.style.color = '#93c5fd';
+            newActiveButton.style.backgroundColor = '#1e3a5f';
             this.activeButton = newActiveButton;
         }
     }

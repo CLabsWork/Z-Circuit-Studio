@@ -44,6 +44,8 @@ import { parseIntStrict, parseFloatStrict } from "./NumberParse";
 import { CommandPaletteRegistry } from "./CommandPaletteRegistry";
 import { EditDialog } from "./EditDialog";
 import { ComponentSearch } from "./ComponentSearch";
+import { TimerElm } from "./TimerElm";
+import { openTimerInspector } from "./TimerInspector";
 
 // GWT KeyCodes equivalents
 const KEY_BACKSPACE = 8;
@@ -736,18 +738,164 @@ export class UIManager {
         // toolbar: left of sidebar, below menu bar
         this.toolbar.element.classList.add('mainToolbar');
         this.toolbar.element.style.position = 'absolute';
-        this.toolbar.element.style.left = '0';
+        this.toolbar.element.style.left = '210px';
         this.toolbar.element.style.top = mbh + 'px';
         this.toolbar.element.style.right = vpw + 'px';
         this.toolbar.element.style.height = UIManager.TOOLBARHEIGHT + 'px';
         this.toolbar.element.style.overflow = 'hidden';
         this.layoutPanel.appendChild(this.toolbar.element);
 
+
+        // Z-Circuit Studio | Bauteilbibliothek
+const library = document.createElement('aside');
+library.className = 'z-library';
+library.style.top = mbh + 'px';
+
+const heading = document.createElement('h2');
+heading.textContent = 'Bauteile';
+library.appendChild(heading);
+
+const categories = [
+    {
+        name: 'Passive Bauteile',
+        items: [
+            ['Widerstand', 'ResistorElm'],
+            ['Kondensator', 'CapacitorElm'],
+            ['Spule', 'InductorElm']
+        ]
+    },
+    {
+        name: 'Halbleiter',
+        items: [
+            ['Diode', 'DiodeElm'],
+            ['NPN-Transistor', 'NTransistorElm'],
+            ['PNP-Transistor', 'PTransistorElm'],
+            ['Operationsverstärker', 'OpAmpElm'],
+            ['N-Kanal MOSFET', 'NMosfetElm'],
+            ['P-Kanal MOSFET', 'PMosfetElm']
+        ]
+    },
+    {
+        name: 'Verbindungen',
+        items: [
+            ['Leitung', 'WireElm'],
+            ['Masse', 'GroundElm']
+        ]
+    },
+    {
+        name: 'Spannungsquellen',
+        items: [
+            ['Gleichspannung', 'DCVoltageElm'],
+            ['Wechselspannung', 'ACVoltageElm']
+        ]
+    }
+];
+
+categories.push({
+    name: 'Integrierte Schaltungen',
+    items: [
+        ['NE555 Timer', 'TimerElm']
+    ]
+});
+
+categories.push({
+    name: 'Logikgatter',
+    items: [
+        ['AND', 'AndGateElm'],
+        ['NAND', 'NandGateElm'],
+        ['OR', 'OrGateElm'],
+        ['NOR', 'NorGateElm'],
+        ['XOR', 'XorGateElm'],
+        ['XNOR', 'XnorGateElm'],
+        ['NOT', 'InverterElm']
+    ]
+});
+
+categories.push({
+    name: 'Flipflops',
+    items: [
+        ['D-Flipflop', 'DFlipFlopElm'],
+        ['JK-Flipflop', 'JKFlipFlopElm'],
+        ['T-Flipflop', 'TFlipFlopElm']
+    ]
+});
+
+categories.push({
+    name: 'Messgeräte',
+    items: [
+        ['Spannungssonde', 'ProbeElm'],
+        ['Amperemeter', 'AmmeterElm'],
+        ['Ohmmeter', 'OhmMeterElm']
+    ]
+});
+
+for (const category of categories) {
+    const section = document.createElement('details');
+    section.open = true;
+
+    const title = document.createElement('summary');
+    title.textContent = category.name;
+    section.appendChild(title);
+
+    for (const [label, elementClass] of category.items) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.appendChild(this.toolbar.createLibraryIcon(elementClass));
+
+        const labelText = document.createElement('span');
+        labelText.textContent = label;
+        button.appendChild(labelText);
+        button.className = 'z-library-item';
+
+        button.dataset.elementClass = elementClass;
+        button.setAttribute('aria-pressed', 'false');
+
+        button.addEventListener('mousedown', (event) => {
+            if (event.button !== 0) return;
+
+            this.mouse.beginToolbarDrag(
+                elementClass,
+                event.clientX,
+                event.clientY
+            );
+        });
+
+        button.addEventListener('click', () => {
+        if (this.mouseModeStr === elementClass) {
+            new MyCommand("main", "Select").execute();
+        } else {
+            new MyCommand("main", elementClass).execute();
+        }
+        });
+
+        section.appendChild(button);
+    }
+
+    library.appendChild(section);
+}
+
+const inspectorButton = document.createElement('button');
+inspectorButton.type = 'button';
+inspectorButton.className = 'z-library-item';
+inspectorButton.textContent = '555-Innenleben anzeigen';
+
+inspectorButton.addEventListener('click', () => {
+    const timers = this.elmList.filter(
+        (elm): elm is TimerElm => elm instanceof TimerElm
+    );
+
+    openTimerInspector(timers);
+});
+
+library.appendChild(inspectorButton);
+
+this.layoutPanel.appendChild(library);
+
         // canvas wrapper: fills space below toolbar, left of sidebar
         this.canvasWrapper = document.createElement('div');
         this.canvasWrapper.className = 'canvasWrapper';
         this.canvasWrapper.style.cssText =
-            `position:absolute;top:${mbh + UIManager.TOOLBARHEIGHT}px;right:${vpw}px;bottom:0;left:0;overflow:hidden;`;
+    `position:absolute;top:${mbh + UIManager.TOOLBARHEIGHT}px;right:${vpw}px;bottom:0;left:210px;overflow:hidden;`;
         this.layoutPanel.appendChild(this.canvasWrapper);
 
         document.body.appendChild(this.layoutPanel);
@@ -1621,8 +1769,23 @@ if (!this.menus.printableCheckItem.getState()) {
         if (this.mouse.dragElm != null)
             this.toolbar.setModeLabel(Locale.LS("Drag Mouse"));
         else
-            this.toolbar.setModeLabel(Locale.LS("Mode: ") + (this.app as any).classToLabelMap?.get(this.mouseModeStr));
+            this.toolbar.setModeLabel(
+                Locale.LS("Mode: ") +
+                (this.app as any).classToLabelMap?.get(this.mouseModeStr)
+            );
+
         this.toolbar.highlightButton(this.mouseModeStr);
+
+        const buttons = this.layoutPanel.querySelectorAll<HTMLButtonElement>(
+            '.z-library-item'
+        );
+
+        buttons.forEach(button => {
+            const selected = button.dataset.elementClass === this.mouseModeStr;
+
+            button.classList.toggle('is-selected', selected);
+            button.setAttribute('aria-pressed', String(selected));
+        });
     }
 
     pushSubcircuit(cce: any, allElms: CircuitElm[]): void {
