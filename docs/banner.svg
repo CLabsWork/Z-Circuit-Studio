@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#0b101b"/>
+      <stop offset="1" stop-color="#152438"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#43617c" opacity=".5"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="300" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="300" rx="18" fill="url(#dots)"/>
+
+  <g fill="none" stroke="#38bdf8" stroke-width="3" opacity=".55">
+    <path d="M820 75 H925 L970 120 H1100 L1150 70 H1200"/>
+    <path d="M850 230 H940 L990 180 H1120 L1180 240 H1200"/>
+    <path d="M1010 0 V48 L1055 93 H1150"/>
+    <circle cx="820" cy="75" r="7"/>
+    <circle cx="850" cy="230" r="7"/>
+    <circle cx="1150" cy="93" r="7"/>
+  </g>
+
+  <rect x="45" y="58" width="5" height="184" rx="2" fill="#38bdf8"/>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="75" y="93" font-size="16" letter-spacing="4" fill="#7dd3fc">CLABSWORK</text>
+    <text x="72" y="161" font-size="60" font-weight="700" fill="#f1f5f9">Z-Circuit Studio</text>
+    <text x="75" y="205" font-size="23" fill="#a9bdd1">Interactive Electronics Simulator</text>
+    <text x="75" y="247" font-size="15" letter-spacing="2" fill="#38bdf8">DESIGN  ·  SIMULATE  ·  LEARN</text>
+  </g>
+</svg>
