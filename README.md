@@ -27,6 +27,10 @@ anhand von Spannungen und Stromverläufen untersuchen.
 
 ![Z-Circuit Studio – Hauptansicht](docs/screenshots/hauptansicht.png)
 
+### Interaktive NE555-Innenansicht
+
+![NE555 mit Live-Oszilloskop](docs/screenshots/ne555.png)
+
 ## Funktionen
 
 | Funktion | Beschreibung |
