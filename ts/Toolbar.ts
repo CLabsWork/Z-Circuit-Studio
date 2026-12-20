@@ -40,10 +40,11 @@ export class Toolbar {
         this.element = document.createElement('div');
         const style = this.element.style;
         style.padding = '2px';
-        style.backgroundColor = '#f8f8f8';
+        style.backgroundColor = '#151b28';
         style.borderWidth = '1px';
         style.borderStyle = 'solid';
-        style.borderColor = '#ccc';
+        style.borderColor = '#303b4e';
+        style.color = '#e5e7eb';
         style.display = 'flex';
         style.alignItems = 'center';
         style.flexWrap = 'nowrap';
@@ -118,7 +119,7 @@ export class Toolbar {
         // Style the icon button
         const style = iconLabel.style;
         style.fontSize = '24px';
-        style.color = '#333';
+        style.color = '#e5e7eb';
         style.padding = '1px';
         style.marginRight = '5px';
         style.cursor = 'pointer';
@@ -127,13 +128,13 @@ export class Toolbar {
         style.touchAction = 'none';
 
         // Add hover effect for the button
-        iconLabel.addEventListener('mouseover', () => iconLabel.style.color = '#007bff');
-        iconLabel.addEventListener('mouseout', () => iconLabel.style.color = '#333');
+        iconLabel.addEventListener('mouseover', () => iconLabel.style.color = '#60a5fa');
+        iconLabel.addEventListener('mouseout', () => iconLabel.style.color = '#e5e7eb');
 
         // Add a click handler to perform the action
         iconLabel.addEventListener('click', () => {
             // un-highlight
-            iconLabel.style.color = '#333';
+            iconLabel.style.color = '#e5e7eb';
             if (iconLabel === this.activeButton) {
                 new MyCommand("main", "Select").execute();
                 this.activeButton = null;

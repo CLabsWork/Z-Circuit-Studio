@@ -199,56 +199,68 @@ export class Scrollbar {
     setStepSize(step: number): void { this.stepSize = step; }
 
     draw(): void {
-        const g = this.g;
-        const vpw = this.vpw;
-        const sh  = Scrollbar.SCROLLHEIGHT;
-        const hm  = Scrollbar.HMARGIN;
-        const bm  = Scrollbar.BARMARGIN;
+    const g = this.g;
+    const vpw = this.vpw;
+    const sh = Scrollbar.SCROLLHEIGHT;
+    const hm = Scrollbar.HMARGIN;
+    const bm = Scrollbar.BARMARGIN;
 
-        g.fillStyle = '#ffffff';
-        g.fillRect(0, 0, vpw, sh);
+    // Hintergrund
+    g.fillStyle = '#151b28';
+    g.fillRect(0, 0, vpw, sh);
 
-        g.strokeStyle = this.enabled ? '#000000' : 'lightgrey';
-        g.lineWidth = 1.0;
+    // Pfeile
+    g.strokeStyle = this.enabled ? '#9caac0' : '#475569';
+    g.lineWidth = 1;
+    g.lineCap = 'butt';
 
-        // left arrow
+    g.beginPath();
+    g.moveTo(hm + sh - 3, 0);
+    g.lineTo(hm, sh / 2);
+    g.lineTo(hm + sh - 3, sh);
+
+    g.moveTo(vpw - hm - sh + 3, 0);
+    g.lineTo(vpw - hm, sh / 2);
+    g.lineTo(vpw - hm - sh + 3, sh);
+    g.stroke();
+
+    if (this.enabled) {
+        const start = hm + sh + bm;
+        const end = vpw - hm - sh - bm;
+
+        const ratio = (this.val - this.min) /
+            Math.max(1, this.max - this.min);
+
+        const p = start + (end - start) * ratio;
+
+        // Schiene
+        g.lineCap = 'round';
+        g.lineWidth = 4;
+        g.strokeStyle = '#303b4e';
+
         g.beginPath();
-        g.moveTo(hm + sh - 3, 0);
-        g.lineTo(hm, sh / 2);
-        g.lineTo(hm + sh - 3, sh);
-        // right arrow
-        g.moveTo(vpw - hm - sh + 3, 0);
-        g.lineTo(vpw - hm, sh / 2);
-        g.lineTo(vpw - hm - sh + 3, sh);
+        g.moveTo(start, sh / 2);
+        g.lineTo(end, sh / 2);
         g.stroke();
 
-        if (this.enabled) {
-            // grey track
-            g.strokeStyle = 'grey';
-            g.lineWidth = 5.0;
-            g.beginPath();
-            g.moveTo(hm + sh + bm, sh / 2);
-            g.lineTo(vpw - hm - sh - bm, sh / 2);
-            g.stroke();
+        // Blaue Füllung
+        g.strokeStyle = this.attachedElm?.needsHighlight()
+            ? (CircuitElm.selectColor?.getHexValue() ?? '#3b82f6')
+            : '#3b82f6';
 
-            const p = hm + sh + bm +
-                (vpw - 2 * (hm + sh + bm)) * (this.val - this.min) / (this.max - this.min);
+        g.beginPath();
+        g.moveTo(start, sh / 2);
+        g.lineTo(p, sh / 2);
+        g.stroke();
 
-            // red (or highlight) filled portion
-            g.strokeStyle = (this.attachedElm?.needsHighlight())
-                ? (CircuitElm.selectColor?.getHexValue() ?? 'red') : 'red';
-            g.beginPath();
-            g.moveTo(hm + sh + bm, sh / 2);
-            g.lineTo(p, sh / 2);
-            g.stroke();
+        // Griff
+        g.fillStyle = '#e5e7eb';
+        g.strokeStyle = '#3b82f6';
+        g.lineWidth = 1;
 
-            // handle: white fill with black border
-            g.strokeStyle = '#000000';
-            g.lineWidth = 1.0;
-            g.fillStyle = '#ffffff';
-            g.fillRect(p - 2, 2, 5, sh - 4);
-            g.strokeRect(p - 2, 2, 5, sh - 4);
-        }
+        g.fillRect(p - 2, 2, 5, sh - 4);
+        g.strokeRect(p - 2, 2, 5, sh - 4);
+    }
     }
 
     onMouseWheel(e: WheelEvent): void {
@@ -1166,7 +1178,53 @@ export class UIManager {
             this.app.transform[0] * scale, 0, 0,
             this.app.transform[3] * scale,
             this.app.transform[4] * scale,
-            this.app.transform[5] * scale);
+            this.app.transform[5] * scale)
+            
+            // Z-Circuit Studio | Punktraster
+if (!this.menus.printableCheckItem.getState()) {
+    const ctx = this.cvcontext;
+    const transform = ctx.getTransform();
+    const inverse = transform.inverse();
+
+    const topLeft = inverse.transformPoint(new DOMPoint(0, 0));
+    const bottomRight = inverse.transformPoint(
+        new DOMPoint(this.cv.width, this.cv.height)
+    );
+
+    const zoom = Math.abs(transform.a);
+
+    if (zoom > 0) {
+        let gridSize = 16;
+
+        // Bei starkem Herauszoomen Punkte ausdünnen
+        while (gridSize * zoom < 10 * scale)
+            gridSize *= 2;
+
+        const radius = scale / zoom;
+
+        ctx.save();
+        ctx.fillStyle = '#303b4e';
+        ctx.beginPath();
+
+        for (
+            let x = Math.floor(topLeft.x / gridSize) * gridSize;
+            x <= bottomRight.x;
+            x += gridSize
+        ) {
+            for (
+                let y = Math.floor(topLeft.y / gridSize) * gridSize;
+                y <= bottomRight.y;
+                y += gridSize
+            ) {
+                ctx.moveTo(x + radius, y);
+                ctx.arc(x, y, radius, 0, 2 * Math.PI);
+            }
+        }
+
+        ctx.fill();
+        ctx.restore();
+    }
+};
 
         // Find the scope cursor before drawing anything, since scope elements are drawn along with
         // the circuit.  If it were left from the last frame, its time could be relative to an

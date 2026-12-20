@@ -728,3 +728,203 @@ td.gwt-MenuItem.open > .menuDropdown {
         font-size: 12px;
     }
 }
+/* ===== Z-Circuit Studio | Dark Theme ===== */
+
+:root {
+    color-scheme: dark;
+
+    --z-bg: #0b0f19;
+    --z-panel: #151b28;
+    --z-surface: #1c2433;
+    --z-border: #303b4e;
+
+    --z-text: #e5e7eb;
+    --z-muted: #9caac0;
+
+    --z-accent: #3b82f6;
+    --z-hover: #263b59;
+}
+
+html, body {
+    background: var(--z-bg);
+    color: var(--z-text);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Menüleiste */
+.gwt-MenuBar-horizontal {
+    background: var(--z-panel);
+    border: 1px solid var(--z-border);
+}
+
+/* Menüpunkte */
+td.gwt-MenuItem {
+    color: var(--z-text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-weight: 500;
+    border-radius: 5px;
+}
+
+td.gwt-MenuItem.open,
+td.gwt-MenuItem:hover,
+.hasSubmenu.open,
+.hasSubmenu:hover {
+    background: var(--z-hover);
+}
+
+/* Dropdown- und Rechtsklick-Menüs */
+.menuDropdown,
+.elmContextMenu,
+.scrollValuePopup {
+    background: var(--z-surface);
+    color: var(--z-text);
+    border: 1px solid var(--z-border);
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.menuItem:hover {
+    background: var(--z-hover);
+}
+
+.menuItem.menuItemDisabled,
+.menuItem.menuItemDisabled:hover {
+    color: #64748b;
+    background: none;
+}
+
+.menuSeparator {
+    background: var(--z-border);
+}
+
+.shortcutHint,
+.menuSubhead {
+    color: var(--z-muted);
+}
+
+/* Seitenleiste */
+.verticalPanel {
+    background: var(--z-panel);
+    color: var(--z-text);
+}
+
+/* Buttons */
+.topButton,
+.chbut {
+    background: var(--z-surface);
+    color: var(--z-text);
+    border: 1px solid var(--z-border);
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+
+.topButton:hover,
+.chbut:hover {
+    background: var(--z-hover);
+    border-color: var(--z-accent);
+}
+
+/* Suchfeld */
+.componentSearchInput {
+    background: var(--z-bg);
+    color: var(--z-text);
+    border: 1px solid var(--z-border);
+    border-radius: 8px;
+}
+
+.componentSearchInput:focus {
+    border-color: var(--z-accent);
+}
+
+/* Suchergebnisse */
+.componentSearchList,
+.command-palette {
+    background: var(--z-surface);
+    color: var(--z-text);
+    border: 1px solid var(--z-border);
+    border-radius: 8px;
+}
+
+.componentSearchItem,
+.command-palette-item {
+    color: var(--z-text);
+}
+
+.componentSearchItemSelected,
+.command-palette-item-selected {
+    background: var(--z-accent);
+    color: white;
+}
+
+.command-palette-input {
+    background: var(--z-panel);
+    color: var(--z-text);
+    border-bottom: 1px solid var(--z-border);
+}
+
+.componentSearchHint,
+.componentSearchEmpty,
+.command-palette-item-hint,
+.command-palette-section-label {
+    color: var(--z-muted);
+}
+
+/* Dialogfenster */
+.circuitDialog {
+    background: var(--z-surface);
+    color: var(--z-text);
+    border: 1px solid var(--z-border);
+    border-radius: 10px;
+}
+
+input, select, textarea {
+    background-color: var(--z-bg);
+    color: var(--z-text);
+    border: 1px solid var(--z-border);
+    border-radius: 4px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--z-accent);
+    outline-offset: 2px;
+}
+/* Z-Circuit Studio | Toolbar und Seitenleiste */
+
+.mainToolbar {
+    background: var(--z-panel);
+    color: var(--z-text);
+    border-bottom: 1px solid var(--z-border);
+}
+
+.verticalPanel {
+    background: var(--z-panel);
+    color: var(--z-text);
+    border-left: 1px solid var(--z-border);
+}
+
+input[type="range"] {
+    accent-color: var(--z-accent);
+}
+
+.verticalPanel hr {
+    border: 0;
+    border-top: 1px solid var(--z-border);
+}
+
+#painel {
+    background-color: var(--z-panel) !important;
+    color: var(--z-text) !important;
+}
+
+/* Z-Circuit Studio | Hintergrundflächen */
+
+#painel,
+.mainToolbar {
+    background-color: var(--z-panel) !important;
+    color: var(--z-text);
+}
+
+#painel iframe {
+    color-scheme: dark;
+    background-color: var(--z-panel);
+}
