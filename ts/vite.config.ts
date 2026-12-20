@@ -99,6 +99,11 @@ function copyPublicAssets(): Plugin {
     apply: 'build',
     closeBundle() {
       const nested = path.join(tsRoot, 'dist', assetsDir)
+      fs.cpSync(
+        path.join(publicDir, 'licenses'),
+        path.join(tsRoot, 'dist', 'licenses'),
+        { recursive: true }
+      )
       for (const name of ['circuits', 'locale', 'images']) {
         fs.cpSync(path.join(publicDir, name), path.join(nested, name), { recursive: true })
       }

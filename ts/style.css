@@ -1,4 +1,9 @@
 /* Ported from circuitjs.html inline <style> and war/circuitjs1/style.css */
+/*
+    Modified for Z-Circuit Studio by CLabsWork.
+    2026-12-20: Added dark theme, blue accents, component library,
+    dialog styling and NE555 inspector styles.
+*/
 
 html, body {
     margin: 0;

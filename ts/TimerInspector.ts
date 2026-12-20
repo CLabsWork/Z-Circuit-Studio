@@ -1,3 +1,13 @@
+/*
+    Z-Circuit Studio - Interactive NE555 Inspector
+
+    Created by CLabsWork.
+    2026-12-20: Added interactive NE555 visualization,
+    live voltage display and oscilloscope.
+
+    SPDX-License-Identifier: GPL-2.0-or-later
+*/
+
 import { TimerElm } from "./TimerElm";
 
 type TimerState = ReturnType<TimerElm["getTeachingState"]>;

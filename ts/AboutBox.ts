@@ -41,6 +41,12 @@ export class AboutBox extends Dialog {
         iframe.height = "430";
         iframe.scrolling = "auto";
         iframe.frameBorder = "0";
+        iframe.addEventListener("load", () => {
+            const versionElement = iframe.contentDocument?.querySelector(".ver");
+            if (versionElement)
+                versionElement.textContent = version;
+        });
+
         vp.appendChild(iframe);
 
         vp.appendChild(document.createElement("br"));

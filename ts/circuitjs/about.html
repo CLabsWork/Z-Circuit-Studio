@@ -1,10 +1,57 @@
 <meta charset="UTF-8">
 <style>
-body {
-  font-family: Arial Unicode MS, Arial, sans-serif;
-  font-size: small;
-}
+  body {
+    margin: 0;
+    padding: 8px;
+    background: #101622;
+    color: #e5e7eb;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color-scheme: dark;
+  }
+
+  a {
+    color: #7dd3fc;
+  }
+
+  a:hover {
+    color: #bae6fd;
+  }
+
+  p {
+    margin: 10px 0;
+  }
 </style>
+<section style="
+  margin: 16px;
+  padding: 18px;
+  background: #192231;
+  color: #e5e7eb;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+">
+  <h2 style="color: #7dd3fc; margin-top: 0;">
+    Z-Circuit Studio
+  </h2>
+
+  <p>Weiterentwickelt von CLabsWork auf Basis von CircuitJS1.</p>
+
+  <h3 style="color: #7dd3fc;">Lizenzinformationen</h3>
+
+  <p>
+    GNU General Public License, Version 2 oder später.
+    Es besteht keine Gewährleistung.
+  </p>
+
+  <ul style="padding-left: 20px; line-height: 1.8;">
+    <li><a style="color: #7dd3fc;" href="/licenses/COPYING.txt" target="_self">GPL-Lizenztext</a></li>
+    <li><a style="color: #7dd3fc;" href="/licenses/LICENSE.electron.txt" target="_self">Electron-Lizenz</a></li>
+    <li><a style="color: #7dd3fc;" href="/licenses/LICENSES.chromium.html" target="_self">Chromium-Lizenzen</a></li>
+    <li><a style="color: #7dd3fc;" href="font/webfontlicense.html" target="_self">Schriftarten und Icons</a></li>
+  </ul>
+</section>
 <div>
   <p>Circuit Simulator version <span class="ver"></span>.</p>
   <p>Original by Paul Falstad.<br><a href="http://www.falstad.com/" target="_blank">http://www.falstad.com/</a></p>
@@ -51,13 +98,3 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
 
 </div>
-<script>
-  // Add version from versionString variable
-  let versionString = document.querySelector('.ver');
-  let verStr = sessionStorage.getItem('versionString');
-  if (verStr == null) {
-    versionString.textContent = "... ";
-  } else {
-    versionString.textContent = verStr;
-  }
-</script>
