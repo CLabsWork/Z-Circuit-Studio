@@ -23,6 +23,10 @@ Ansichten für die Elektronik.
 Schaltungen lassen sich zeichnen, simulieren und direkt
 anhand von Spannungen und Stromverläufen untersuchen.
 
+## Screenshots
+
+![Z-Circuit Studio – Hauptansicht](docs/screenshots/hauptansicht.png)
+
 ## Funktionen
 
 | Funktion | Beschreibung |
